@@ -12,7 +12,7 @@
 </div>
 
 > [!NOTE]
-> **Status: design stage.** This README is the design for Release 1. Nothing is built yet. Build starts after [CostTrail](https://github.com/myekini/costtrail) ships its first release.
+> **Status: design stage.** This README is the design for Release 1, which ships in four small versions. Nothing is built yet.
 
 > [!IMPORTANT]
 > **Simulation, not affiliated.** Tieout models how Nigerian interbank payments work using synthetic banks, customers and data. It is not affiliated with NIBSS, the CBN or any bank, and uses no real institution's data, formats or figures.
@@ -223,17 +223,18 @@ tieout/
 └── docs/             design notes, decisions, sources
 ```
 
-## Roadmap (R1)
+## Roadmap
 
-- [x] Repository, CI, design
-- [ ] Synthetic banks, switch, customers and double-entry ledgers
-- [ ] Transfers with planted faults and ground truth
-- [ ] Suspense, status queries and reversals
-- [ ] Matching passes 1 to 3 with per-pass evidence
-- [ ] Ledger-balance and idempotency tests in CI
-- [ ] Exception queue and audit log
-- [ ] Exception explainer and its evaluation
-- [ ] "Follow a ₦10,000 transfer" walkthrough and first release
+R1 ships in four versions. Each is tagged and runs on its own.
+
+| Version | Ships | Done when |
+|---|---|---|
+| **v0.1 Records** *(next)* | One transfer reported by two banks and a switch, with its history | 10:02 reads "not confirmed" and 10:04 reads "received" |
+| **v0.2 Answers** | Teller answers "where is the money?" from the records | Every answer cites a record or says it isn't known, and planted injections are ignored |
+| **v0.3 Reconcile** | Three banks with double-entry ledgers, planted faults, suspense, reversals and matching | Every ledger balances, and a second run changes nothing |
+| **v0.4 Explain** | Teller explains each stuck transfer and proposes one fix | Scored on every planted fault |
+
+R2 to R6 are ideas until v0.4 is done.
 
 ## Known limitations
 
